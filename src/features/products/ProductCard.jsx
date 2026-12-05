@@ -1,6 +1,6 @@
 // import Button from "../../components/Button"
 import { formatRWF } from "../../utils/currency"
-
+// import AddToCartButton from "../cart/AddCardButton"
 export default function ProductCard({ product }) {
   return (
     <article className="flex flex-col gap-2 rounded-sm border bg-emerld-50 p-3">
