@@ -3,7 +3,7 @@ import { formatRWF } from "../../utils/currency"
 
 export default function ProductCard({ product }) {
   return (
-    <article className="flex flex-col gap-2 rounded-sm border bg-emerld-50">
+    <article className="flex flex-col gap-2 rounded-sm border bg-emerld-50 p-3">
       <img
         src={product.thumbnail}
         alt={product.title}
