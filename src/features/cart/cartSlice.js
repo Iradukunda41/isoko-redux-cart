@@ -71,3 +71,7 @@ export const selectTotal = createSelector(
   [selectSubtotal, selectDiscount, selectDeliveryFee],
   (subtotal, discount, delivery) => subtotal - discount + delivery,
 )
+
+// Coupon selectors
+export const selectCoupon = (s) => s.cart.coupon
+export const selectCouponError = (s) => s.cart.couponError
