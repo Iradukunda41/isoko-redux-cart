@@ -1,0 +1,48 @@
+// import Button from "../../components/Button"
+import ProductCard from "./ProductCard"
+import { useProducts } from "./useProducts"
+
+function SkeletonCard() {
+  return (
+    <div className="animate-pulse space-y-2 rounded-lg border bg-white p-3">
+      <div className="aspect-square w-full rounded bg-gray-200" />
+      <div className="h-4 w-3/4 rounded bg-gray-200" />
+      <div className="h-4 w-1/3 rounded bg-gray-200" />
+      <div className="h-9 w-full rounded bg-gray-200" />
+    </div>
+  )
+}
+
+const gridClasses = "grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4"
+
+export default function ProductGrid() {
+  const { data: products, isPending, isError, error, refetch } = useProducts()
+
+  if (isPending) {
+    return (
+      <div className={gridClasses} aria-busy="true" aria-label="Loading products">
+        {Array.from({ length: 8 }, (_, i) => (
+          <SkeletonCard key={i} />
+        ))}
+      </div>
+    )
+  }
+
+  if (isError) {
+    return (
+      <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-6 text-center">
+        <p className="font-medium text-red-700">Could not load products</p>
+        <p className="mb-4 text-sm text-red-600">{error.message}</p>
+        <Button onClick={() => refetch()}>Try again</Button>
+      </div>
+    )
+  }
+
+  return (
+    <div className={gridClasses}>
+      {products.map((product) => (
+        <ProductCard key={product.id} product={product} />
+      ))}
+    </div>
+  )
+}
