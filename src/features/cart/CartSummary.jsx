@@ -7,7 +7,7 @@ import {
   selectDiscount, selectSubtotal, selectTotal,
 } from "./cartSlice"
 import { formatRWF } from "../../utils/currency"
-
+// The CartSummary component displays a summary of the shopping cart, including subtotal, discount, delivery fee, total, and coupon code management. It allows users to apply or remove coupons and clear the cart.
 export default function CartSummary() {
   const dispatch = useDispatch()
   const subtotal = useSelector(selectSubtotal)
