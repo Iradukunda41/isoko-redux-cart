@@ -2,7 +2,7 @@ import { createSelector, createSlice } from "@reduxjs/toolkit"
 
 const COUPONS = { MURAKOZE10: 0.1, ISOKO20: 0.2 }
 const initialState = { items: [], coupon: null, couponError: null }
-
+// The cartSlice manages the state of the shopping cart, including items, applied coupons, and coupon errors. It provides actions for adding items, changing quantities, removing items, applying/removing coupons, and clearing the cart. Selectors are defined to compute derived state such as subtotal, discount, delivery fee, and total.
 const cartSlice = createSlice({
   name: "cart",
   initialState,

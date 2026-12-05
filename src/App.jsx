@@ -20,7 +20,6 @@ export default function App() {
                 <main className="mx-auto max-w-7xl p-6">
                   <ProductGrid />
                 </main>
-
                 <CartDrawer />
               </>
             }
