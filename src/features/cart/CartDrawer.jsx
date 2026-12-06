@@ -5,7 +5,7 @@ import CartItem from "./CartItem"
 import CartSummary from "./CartSummary"
 import { selectCartItems } from "./cartSlice"
 import { cartClosed, selectCartOpen } from "../UI/uiSlice"
-// The CartDrawer component is a modal-like drawer that displays the contents of the shopping cart. It handles opening and closing the drawer, managing focus for accessibility, and rendering the list of cart items along with a summary. It also listens for the Escape key to close the drawer when it is open.
+// The CartDrawer component is a modal-like drawer that displays the contents of the shopping cart.
 export default function CartDrawer() {
   const dispatch = useDispatch()
   const open = useSelector(selectCartOpen)

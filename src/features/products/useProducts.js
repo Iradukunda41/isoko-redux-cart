@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 import { api } from "../../api/products"
-// --- IGNORE ---
+// --- IGNORE 
 export const useProducts = () =>
   useQuery({
     queryKey: ["products", "groceries"],
