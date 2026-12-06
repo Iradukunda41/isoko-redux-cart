@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from "react-redux"
 import { selectCartCount } from "./cartSlice"
 import { cartOpened } from "../UI/uiSlice"
-// The CartBadge component displays a shopping cart 
+
 export default function CartBadge() {
   const count = useSelector(selectCartCount)
   const dispatch = useDispatch()

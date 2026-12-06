@@ -77,7 +77,7 @@ export default function Hero() {
             decoding="async"
             referrerPolicy="no-referrer"
             onError={() => handleImageError(slide.src)}
-            className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-1000 ease-out motion-reduce:scale-100 motion-reduce:transition-none ${
+            className={`absolute inset-0 h-min w-min object-cover object-center transition-all duration-1000 ease-out motion-reduce:scale-100 motion-reduce:transition-none ${
               isActive ? "scale-105 opacity-100" : "scale-100 opacity-0"
             }`}
           />
@@ -114,7 +114,6 @@ export default function Hero() {
         </>
       )}
 
-      {/* Content */}
       <div className="relative z-10 mx-auto max-w-3xl px-6 text-center text-white">
         <p className="text-sm font-semibold uppercase tracking-widest text-emerald-300">
           Made in Rwanda

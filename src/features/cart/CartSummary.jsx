@@ -54,7 +54,7 @@ export default function CartSummary() {
 
           <button
             onClick={() => dispatch(couponRemoved())}
-            className="text-red-600 underline"
+            className="text-red-700 underline"
           >
             Remove
           </button>

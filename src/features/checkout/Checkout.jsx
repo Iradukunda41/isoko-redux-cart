@@ -13,7 +13,7 @@ import {
   selectTotal,
 } from "../cart/cartSlice"
 import { formatRWF } from "../../utils/currency"
-
+// The Checkout component manages the checkout process, allowing users to enter their personal information and review their order summary. It handles form submission, displays order confirmation, and provides navigation back to the main shopping page.
 export default function Checkout() {
   const dispatch = useDispatch()
   const navigate = useNavigate()

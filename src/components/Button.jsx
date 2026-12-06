@@ -10,7 +10,7 @@ export default function Button({
     " flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50"
 
   const variants = {
-    primary: "bg-teal-600 text-white hover:bg-teal-700",
+    primary: "bg-teal-500 text-white hover:bg-teal-700",
     secondary: "border border-gray-300 bg-white text-gray-700 hover:bg-gray-100",
   }
 
