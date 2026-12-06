@@ -1,6 +1,8 @@
-// import Button from "../../components/Button"
+
+import Button from "../../components/Button"
 import ProductCard from "./ProductCard"
 import { useProducts } from "./useProducts"
+import { useSearch } from "./SearchContext"
 
 function SkeletonCard() {
   return (
@@ -12,11 +14,12 @@ function SkeletonCard() {
     </div>
   )
 }
-
+// Define the grid classes for responsive
 const gridClasses = "grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4"
 
 export default function ProductGrid() {
   const { data: products, isPending, isError, error, refetch } = useProducts()
+  const { search } = useSearch()
 
   if (isPending) {
     return (
@@ -38,11 +41,38 @@ export default function ProductGrid() {
     )
   }
 
+  const filteredProducts = products.filter((product) =>
+    product.title.toLowerCase().includes(search.trim().toLowerCase())
+  )
+
   return (
-    <div className={gridClasses}>
-      {products.map((product) => (
-        <ProductCard key={product.id} product={product} />
-      ))}
-    </div>
+    <section id="products">
+      <div className="mb-5 flex items-center justify-between">
+        <h2 className="text-xl font-bold text-gray-800">
+          {search.trim() ? "Search Results" : "Our Groceries"}
+        </h2>
+
+        <p className="text-sm text-gray-500">
+          {filteredProducts.length} products
+        </p>
+      </div>
+
+      {filteredProducts.length === 0 ? (
+        <div className="rounded-lg border bg-white p-10 text-center">
+          <p className="text-lg font-semibold text-gray-700">
+            No products found
+          </p>
+          <p className="mt-2 text-sm text-gray-500">
+            Try searching for another product.
+          </p>
+        </div>
+      ) : (
+        <div className={gridClasses}>
+          {filteredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      )}
+    </section>
   )
 }
