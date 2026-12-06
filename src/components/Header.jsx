@@ -12,7 +12,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 bg-white shadow-sm">
       <div className="bg-emerald-800 px-4 py-2 text-center text-sm text-white">
-        Fresh Choices, Better Living — Shop Smart with Isoko.
+         Shop Smart with Isoko.
       </div>
 
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 md:px-6">

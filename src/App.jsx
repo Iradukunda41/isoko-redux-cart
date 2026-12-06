@@ -5,7 +5,7 @@ import CartDrawer from "./features/cart/CartDrawer"
 import Checkout from "./features/checkout/Checkout"
 import { SearchProvider } from "./features/products/SearchContext"
 import Hero from "./components/Hero"
-
+// The App component serves as the main entry point of the application, setting up routing and providing context for search functionality. It includes a header, a product grid, a cart drawer, and a checkout page.
 export default function App() {
   return (
     <BrowserRouter>

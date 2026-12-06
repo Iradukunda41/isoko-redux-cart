@@ -6,7 +6,7 @@ import { formatRWF } from "../../utils/currency"
 
 export default function ProductCard({ product }) {
   const dispatch = useDispatch()
-
+ // The ProductCard component represents an individual product in the product grid. It displays the product's thumbnail, title, and price, and includes a button to add the product to the shopping cart. When the button is clicked, it dispatches an action to add the product to the cart in the Redux store.
   const handleAddToCart = () => {
     dispatch(
       itemAdded({

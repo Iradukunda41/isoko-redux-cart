@@ -1,7 +1,7 @@
 import { useDispatch } from "react-redux"
 import { quantityChanged, itemRemoved } from "./cartSlice"
 import { formatRWF } from "../../utils/currency"
-// The CartItem component represents an individual item in the shopping cart. It displays the item's thumbnail, title, price, and quantity controls. Users can increase or decrease the quantity of the item, and remove the item from the cart. The component uses Redux actions to update the cart state accordingly.
+// The CartItem component represents an individual item in the shopping cart. 
 export default function CartItem({ item }) {
   const dispatch = useDispatch()
 
