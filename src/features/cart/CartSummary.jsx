@@ -12,6 +12,7 @@ import {
   selectDiscount,
   selectSubtotal,
   selectTotal,
+  cartCleared
 } from "./cartSlice"
 import { cartClosed } from "../UI/uiSlice"
 import { formatRWF } from "../../utils/currency"
@@ -110,8 +111,8 @@ export default function CartSummary() {
 
       <div className="flex gap-2">
         <Button
-          variant="secondary"
-          onClick={() => window.location.reload()}
+          type="button" variant ="secondary"
+          onClick={() => dispatch(cartCleared())}
         >
           Clear cart
         </Button>
